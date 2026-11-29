@@ -260,27 +260,6 @@
                 <div class="experience-item">
                     <div class="details-with-logo">
                         <h3>
-                            <img src="images/Huawei.png" alt="Huawei" class="logo">
-                            <span class="experience-title">AI Intern (NLP Focus) at Huawei</span>
-                        </h3>
-                        <p>Location: Huawei Lianqiu Lake R&D Center, Shanghai</p>
-                        <p>Department: Ascend Computing Inference Development</p>
-                        <p><a href="https://github.com/vllm-project/vllm-ascend">Project Website</a></p>
-                        <p class="date">12/2024 - 03/2025</p>
-                    </div>
-
-                    <div class="content">
-                        <ul>
-                            <li>Contributed to the vLLM open-source community by identifying a bug (<a href="https://github.com/vllm-project/vllm/issues/11978">Issue #11978</a>) and submitting a fix that was merged into the main branch (<a href="https://github.com/vllm-project/vllm/pull/11979">PR #11979</a>).</li>
-                            <li>Worked on porting vLLM inference to Ascend NPUs through <a href="https://github.com/vllm-project/vllm-ascend">vllm-ascend</a>, including operator adaptation and speculative decoding support.</li>
-                            <li>Validated operator behavior through unit tests and investigated inference issues during the migration to Ascend hardware.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="experience-item">
-                    <div class="details-with-logo">
-                        <h3>
                             <img src="images/SHU_BLCC.png" alt="SHU_BLCC" class="logo">
                             <span class="experience-title">SHU Brain-like Computing Center</span>
                         </h3>
@@ -326,16 +305,22 @@
                 <h2>💻 Recent Projects</h2>
                 <div class="project-item" id="railbound-benchmark">
                     <div class="details">
-                        <h3>Railbound Benchmark: Visual Reasoning and Planning</h3>
-                        <p>Unreleased research project</p>
+                        <h3>Railbound-Bench: A Multimodal Reasoning Benchmark for Spatiotemporal Planning and Plan Repair</h3>
+                        <p>A railway puzzle benchmark that tests how models use board images and rules to plan routes for moving trains and revise failed layouts.</p>
+                        <p>
+                            <a href="https://arxiv.org/abs/2611.28726" target="_blank" rel="noopener">Paper</a> &middot;
+                            <a href="https://github.com/liaoyanqing666/Railbound_Bench" target="_blank" rel="noopener">Code</a> &middot;
+                            <a href="https://huggingface.co/datasets/liaoyanqing666/Railbound-Bench" target="_blank" rel="noopener">Dataset</a> &middot;
+                            <a href="https://huggingface.co/spaces/liaoyanqing666/Railbound-Bench" target="_blank" rel="noopener">Leaderboard &amp; Online Grader</a>
+                        </p>
                         <p class="date">10/2026 - Present</p>
                     </div>
                     <div class="content">
                         <ul>
-                            <li>Built a Railbound benchmark of track-laying puzzles involving limited resources, synchronized trains, arrival order, and interacting mechanisms to assess spatial understanding, constraint planning, temporal reasoning, and multi-turn correction.</li>
-                            <li>Constructed a deterministic simulation environment with board images, structured states, and reference solutions, judging proposed plans by their execution and providing feedback on constraint violations, collisions, and loops.</li>
-                            <li>Designed comparisons between images with rules, images without rules, and text grids with rules to examine the roles of visual perception, mechanism understanding, and planning.</li>
-                            <li>Evaluating multiple models through direct text or image reasoning without tool calls or code execution, assessing their spatial reasoning, rule understanding, and planning capabilities.</li>
+                            <li>Created 1,200 railway puzzles inspired by Railbound: 200 challenging puzzles for the main leaderboard (Hard200) and 1,000 across three difficulty levels (Extended1000). Each puzzle and its validated reference solution are available as images and JSON.</li>
+                            <li>Built a deterministic simulator, a rule-based layout solver, and an evaluation pipeline. Models add tracks within a budget so that cars moving simultaneously reach their engines in order. After a failure, the simulator shows what went wrong so the model can revise its layout.</li>
+                            <li>Evaluated nine multimodal LLMs on Hard200 and five on Extended1000. On Hard200, GPT-6.1 Sol led the leaderboard, solving 30.5% on its first attempt and 59.5% within five attempts with visual feedback after failures.</li>
+                            <li>Ran controlled studies on 180 puzzles to measure board reading, rule use, prediction of future board states, and plan repair. Plans failed more often as cars shared more track, even among puzzles of comparable solver difficulty.</li>
                         </ul>
                     </div>
                 </div>
@@ -392,6 +377,25 @@
             <section>
                 <h2>📚 Papers (First / Co-first Author)</h2>
                 <p class="publication-note"><sup>*</sup> Equal contribution.</p>
+                <div class="papers-item" id="railbound-paper">
+                    <div class="details">
+                        <h3>Seeing Is Not Planning: Spatiotemporal Planning and Plan Repair in Multimodal LLMs</h3>
+                        <p>
+                            <a href="https://arxiv.org/abs/2611.28726">Paper Link</a> &middot;
+                            <a href="#railbound-benchmark">Project</a> &middot;
+                            arXiv Preprint (2026). arXiv:2611.28726.
+                            <span class="paper-status">Under review at a 2027 CV conference.</span>
+                        </p>
+                    </div>
+                    <div class="content">
+                        <details class="paper-authors">
+                            <summary>View author list</summary>
+                            <p><b>Siyuan Li</b>, Ethan Lin, Xiang Li, Tianming Liu.</p>
+                        </details>
+                        <p class="paper-overview"><strong>Overview:</strong> This paper tests whether multimodal language models can turn an image and a set of rules into a plan that works as the scene changes. In Railbound-Bench, a model reads a railway board and adds tracks within a budget so that cars moving at the same time reach their engines in order. A simulator runs the layout and shows what went wrong so the model can try again. In controlled tests, a model that could read the board and predict train movements on a given layout still struggled to design routes that worked together. A revision could fix the reported problem and still fail elsewhere on the board.</p>
+                    </div>
+                </div>
+
                 <div class="papers-item">
                     <div class="details">
                         <h3>Imaging-Centered Artificial Intelligence for Precision Cancer Immunotherapy: Multimodal Biomarkers, Treatment-Effect Estimation, and Clinical Translation</h3>
@@ -473,10 +477,31 @@
             </section>
 
             <section id="earlier-projects">
-                <h2>&#128193; Earlier Projects/Researches</h2>
+                <h2>&#128193; Other Projects, Research &amp; Internships</h2>
                 <details class="earlier-projects">
-                    <summary>View earlier projects and research</summary>
+                    <summary>View other projects, research, and internships</summary>
                     <div class="earlier-projects-content">
+                <div class="experience-item">
+                    <div class="details-with-logo">
+                        <h3>
+                            <img src="images/Huawei.png" alt="Huawei" class="logo">
+                            <span class="experience-title">AI Intern (NLP Focus) at Huawei</span>
+                        </h3>
+                        <p>Location: Huawei Lianqiu Lake R&D Center, Shanghai</p>
+                        <p>Department: Ascend Computing Inference Development</p>
+                        <p><a href="https://github.com/vllm-project/vllm-ascend">Project Website</a></p>
+                        <p class="date">12/2024 - 03/2025</p>
+                    </div>
+
+                    <div class="content">
+                        <ul>
+                            <li>Contributed to the vLLM open-source community by identifying a bug (<a href="https://github.com/vllm-project/vllm/issues/11978">Issue #11978</a>) and submitting a fix that was merged into the main branch (<a href="https://github.com/vllm-project/vllm/pull/11979">PR #11979</a>).</li>
+                            <li>Worked on porting vLLM inference to Ascend NPUs through <a href="https://github.com/vllm-project/vllm-ascend">vllm-ascend</a>, including operator adaptation and speculative decoding support.</li>
+                            <li>Validated operator behavior through unit tests and investigated inference issues during the migration to Ascend hardware.</li>
+                        </ul>
+                    </div>
+                </div>
+
                 <div class="project-item">
                     <div class="details">
                         <h3>Reproduction and Experimentation of TextCNN</h3>
